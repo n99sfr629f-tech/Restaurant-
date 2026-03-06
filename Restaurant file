@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Cafe Menu</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#111;
+color:#fff;
+text-align:center;
+}
+
+header{
+padding:20px;
+font-size:26px;
+font-weight:bold;
+border-bottom:2px solid gold;
+}
+
+.filters{
+display:flex;
+justify-content:center;
+gap:10px;
+padding:15px;
+flex-wrap:wrap;
+}
+
+.filters button{
+padding:8px 16px;
+border-radius:20px;
+border:none;
+background:#333;
+color:white;
+cursor:pointer;
+}
+
+.filters button:hover{
+background:gold;
+color:black;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:#1e1e1e;
+border-radius:12px;
+padding:15px;
+text-align:left;
+}
+
+.price{
+color:gold;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Royal Cafe</header>
+
+<div class="filters">
+<button onclick="showCategory('All')">All</button>
+<button onclick="showCategory('Starters')">Starters</button>
+<button onclick="showCategory('Main')">Main Course</button>
+<button onclick="showCategory('Drinks')">Drinks</button>
+<button onclick="showCategory('Desserts')">Desserts</button>
+</div>
+
+<div class="menu" id="menu"></div>
+
+<script>
+
+const items=[
+{name:"Paneer Tikka",price:"₹220",category:"Starters"},
+{name:"Veg Spring Roll",price:"₹180",category:"Starters"},
+{name:"Butter Chicken",price:"₹350",category:"Main"},
+{name:"Paneer Butter Masala",price:"₹280",category:"Main"},
+{name:"Cold Coffee",price:"₹120",category:"Drinks"},
+{name:"Fresh Lime Soda",price:"₹90",category:"Drinks"},
+{name:"Chocolate Brownie",price:"₹150",category:"Desserts"}
+];
+
+function showCategory(cat){
+
+const menu=document.getElementById("menu");
+menu.innerHTML="";
+
+items
+.filter(i=>cat==="All"||i.category===cat)
+.forEach(i=>{
+
+menu.innerHTML+=`
+<div class="card">
+<h3>${i.name}</h3>
+<p class="price">${i.price}</p>
+</div>
+`;
+
+});
+
+}
+
+showCategory("All");
+
+</script>
+
+</body>
+</html>
